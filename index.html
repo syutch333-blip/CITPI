@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Find queries where two or more pages share impressions. Your CSV is processed in your browser.">
+  <title>GSC Cannibalization Finder</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <h1>GSC Cannibalization Finder</h1>
+    <p class="subhead">Find queries where two or more pages share impressions.</p>
+    <div class="actions">
+      <button type="button" class="button button-primary" id="choose-file">Choose CSV</button>
+      <button type="button" class="button button-secondary" id="load-sample">Load sample data</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript><p class="message message-error">Turn on JavaScript to analyze a CSV.</p></noscript>
+
+    <section class="input-panel" aria-labelledby="input-heading">
+      <h2 id="input-heading">Import paired data</h2>
+      <p class="notice" id="data-requirement">
+        <strong>Each row needs both a query and a page.</strong>
+        Separate Queries and Pages exports from Search Console cannot be combined or analyzed.
+      </p>
+
+      <div class="dropzone" id="dropzone">
+        <p>Drop a CSV file here, or use Choose CSV.</p>
+        <p class="hint">Required columns: query, page, clicks, impressions. Optional: ctr, position. Your file stays in this browser.</p>
+        <input type="file" id="file-input" accept=".csv,text/csv" aria-describedby="data-requirement" hidden>
+      </div>
+
+      <fieldset class="thresholds">
+        <legend>Thresholds</legend>
+        <label for="min-impressions">Minimum total impressions
+          <input type="number" id="min-impressions" min="0" step="1" value="50" inputmode="numeric">
+        </label>
+        <label for="min-share">Minimum page share (%)
+          <input type="number" id="min-share" min="0" max="100" step="1" value="15" inputmode="decimal">
+        </label>
+      </fieldset>
+
+      <p class="message" id="status" role="status" aria-live="polite"></p>
+      <p class="message message-error" id="error" role="alert" hidden></p>
+    </section>
+
+    <section class="results" id="results" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading" tabindex="-1">Overlap signals to review</h2>
+      <p class="hint">Shared impressions and average position are diagnostic signals, not proof of SEO cannibalization. Check search intent and page content before changing anything.</p>
+      <p id="summary" aria-live="polite"></p>
+
+      <div class="toolbar">
+        <label for="search">Filter by query or page
+          <input type="search" id="search" autocomplete="off">
+        </label>
+        <label for="sort">Sort by
+          <select id="sort">
+            <option value="priority-desc">Priority, high first</option>
+            <option value="impressions-desc">Impressions, high to low</option>
+            <option value="impressions-asc">Impressions, low to high</option>
+          </select>
+        </label>
+        <button type="button" class="button button-primary" id="export">Export CSV</button>
+        <button type="button" class="button button-secondary" id="reset">Clear data</button>
+      </div>
+
+      <div class="table-wrap" role="region" aria-labelledby="results-heading" tabindex="0">
+        <table>
+          <caption class="visually-hidden">Queries with overlapping pages. Select a query to show page details.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Query</th>
+              <th scope="col" class="num">Impressions</th>
+              <th scope="col" class="num">Clicks</th>
+              <th scope="col" class="num">CTR</th>
+              <th scope="col" class="num">Pages</th>
+              <th scope="col">Top pages</th>
+              <th scope="col" class="num">Impression share</th>
+              <th scope="col" class="num">Avg. position</th>
+              <th scope="col">Priority</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden></p>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

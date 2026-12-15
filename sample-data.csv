@@ -1,0 +1,14 @@
+query,page,clicks,impressions,position
+crm for freelancers,https://example.com/blog/freelance-crm,18,320,6.2
+crm for freelancers,https://example.com/features/crm,11,240,8.4
+crm for freelancers,https://example.com/pricing,1,35,19.0
+"invoice template, free",https://example.com/templates/invoice,9,60,5.1
+"invoice template, free",https://example.com/blog/invoice-guide,2,25,11.3
+"invoice template, free",https://example.com/templates,0,5,24.0
+project budget calculator,https://example.com/tools/budget,6,90,7.5
+project budget calculator,https://example.com/tools/budget,4,50,8.1
+project budget calculator,https://example.com/blog/project-budgeting,3,70,12.6
+time tracking app,https://example.com/features/time-tracking,32,410,3.8
+time tracking app,https://example.com/blog/time-tracking-tips,0,12,27.5
+proposal software,https://example.com/features/proposals,1,20,14.0
+proposal software,https://example.com/blog/proposal-tips,0,15,18.2
